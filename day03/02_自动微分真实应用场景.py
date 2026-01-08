@@ -1,0 +1,35 @@
+import torch
+
+#1.定义x,表示：特征（输入数据）
+x = torch.ones(2,5)
+print(f'x:{x}')
+
+#2.定义Y，表示：标签（真实值）
+y = torch.zeros(2,3)
+print(f'y：{y}')
+
+#3.初始化（可自动微分）权重 和 偏置
+w = torch.randn(5,3,requires_grad=True)
+print(f'w:{w}')
+
+b = torch.randn(3,requires_grad=True)
+print(f'b:{b}')
+
+#4.前向传播（正向传播），计算出 预测值 （Z)
+z = torch.matmul(x,w) + b
+# z= x@w+b
+print(f'z:{z}')
+
+#5.定义损失函数
+criterion = torch.nn.MSELoss()
+loss = criterion(z,y)
+print(f'loss:{loss}')
+
+#6.进行自动微分，求导，结合方向传播，跟新权重
+loss.backward()
+
+#7.打印W，b 用来更新的梯度
+print(f'w的梯度：{w.grad}')
+print(f'b的梯度:{b.grad}')
+
+#后续就是： W新 = W旧 - 学习率 * 梯度 ， 来更新权重。
